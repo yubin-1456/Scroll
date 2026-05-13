@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     public RuntimeAnimatorController idleController;
     public RuntimeAnimatorController jumpController;
     public RuntimeAnimatorController runController;
+    public RuntimeAnimatorController crouchController;
 
     private Animator animator;
 
@@ -77,6 +78,20 @@ public class PlayerController : MonoBehaviour
         {
             UpdateJump();
         }
+        else
+        {
+            if (Input.GetKey(KeyCode.DownArrow))
+            {
+                animator.runtimeAnimatorController = crouchController;
+            }
+            else
+            {
+                animator.runtimeAnimatorController = idleController;
+            }
+        }
+
+        moveDirection = moveDirection.normalized;
+        transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
     }
 
     void StartJump()
